@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title th:text="${cancion.id_cancion} == null ? 'Nueva Canción' : 'Editar Canción'">
+    Formulario Canción
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+<div class="container py-5">
+  <h1 th:text="${cancion.id_cancion} == null ? 'Nueva Canción' : 'Editar Canción'" class="mb-4"></h1>
+  <form th:action="@{/canciones/form}" th:object="${cancion}" method="post" class="needs-validation" novalidate>
+    <input type="hidden" th:field="*{id_cancion}" />
+
+    <div class="mb-3">
+      <label for="titulo" class="form-label">Título:</label>
+      <input type="text" id="titulo" th:field="*{titulo}" class="form-control" required />
+      <div class="invalid-feedback">
+        Por favor, ingresa el título.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="duracion_segundos" class="form-label">Duración (segundos):</label>
+      <input type="number" id="duracion_segundos" th:field="*{duracion_segundos}" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+      <label for="fecha_lanzamiento" class="form-label">Fecha de Lanzamiento:</label>
+      <input type="date" id="fecha_lanzamiento" th:field="*{fecha_lanzamiento}" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+      <label for="numero_reproducciones" class="form-label">Número de Reproducciones:</label>
+      <input type="number" id="numero_reproducciones" th:field="*{numero_reproducciones}" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+      <label for="artistaId" class="form-label">Artista:</label>
+      <select id="artistaId" name="artistaId" class="form-select" required>
+        <option value="" disabled selected>Selecciona un artista</option>
+        <option th:each="artista : ${artistas}"
+                th:value="${artista.id_artista}"
+                th:text="${artista.nombre_artista}">
+        </option>
+      </select>
+      <div class="invalid-feedback">
+        Por favor, selecciona un artista.
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a th:href="@{/canciones/lista}" class="btn btn-secondary ms-2">Cancelar</a>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Ejemplo simple para validación Bootstrap
+  (() => {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+  })()
+</script>
+</body>
+</html>

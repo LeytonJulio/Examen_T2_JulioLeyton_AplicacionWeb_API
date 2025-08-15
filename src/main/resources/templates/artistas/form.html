@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title th:text="${artista.id_artista} == null ? 'Nuevo Artista' : 'Editar Artista'">
+    Formulario Artista
+  </title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}" />
+</head>
+<body class="bg-light">
+
+<div class="container my-5">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0" th:text="${artista.id_artista} == null ? 'Nuevo Artista' : 'Editar Artista'">
+        Formulario Artista
+      </h4>
+    </div>
+    <div class="card-body">
+      <form th:action="@{/artistas/form}" th:object="${artista}" method="post">
+        <input type="hidden" th:field="*{id_artista}" />
+
+        <div class="mb-3">
+          <label class="form-label">Nombre</label>
+          <input type="text" th:field="*{nombre_artista}" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">País de Origen</label>
+          <input type="text" th:field="*{pais_origen}" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Género Musical</label>
+          <input type="text" th:field="*{genero_musical}" class="form-control" />
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Fecha de Debut</label>
+          <input type="date" th:field="*{fecha_debut}" class="form-control" />
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <button type="submit" class="btn btn-success">Guardar</button>
+          <a th:href="@{/artistas/lista}" class="btn btn-secondary">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

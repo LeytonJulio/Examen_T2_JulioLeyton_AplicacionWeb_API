@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reporte - Todos los Géneros</title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.0/css/bootstrap.min.css}" />
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+  <h1 class="mb-4 text-center">Reporte de Canciones por Género</h1>
+
+  <!-- Iteramos sobre el mapa -->
+  <div th:each="entry : ${datos}">
+    <h2 class="mt-5 text-primary" th:text="${entry.key}">Género</h2>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover table-striped align-middle">
+        <thead class="table-dark">
+        <tr>
+          <th>Título</th>
+          <th>Artista</th>
+          <th>Duración (segundos)</th>
+          <th>Reproducciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${entry.value}">
+          <td th:text="${c.titulo}">Título</td>
+          <td th:text="${c.nombre_artista}">Artista</td>
+          <td th:text="${c.duracion_segundos}">Duración</td>
+          <td th:text="${c.numero_reproducciones}">Reproducciones</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <a th:href="@{/}" class="btn btn-outline-secondary mt-4">Volver al Home</a>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.0/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
